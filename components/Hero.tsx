@@ -61,7 +61,7 @@ export default function Hero() {
 
         {/* Full-bleed gutters like before — text left, room to breathe, no squeeze into the van */}
         <div className="relative z-10 mx-auto -mt-14 flex w-full max-w-[1400px] px-4 pb-1 sm:mt-0 sm:h-full sm:items-center sm:px-8 sm:pb-24 sm:pt-6 lg:px-10 lg:pb-28">
-          <div className="w-full max-w-[22rem] sm:max-w-[28rem] lg:max-w-[32rem]">
+          <div className="w-full sm:max-w-[28rem] lg:max-w-[32rem]">
             <SectionLabel icon={MapPin}>
               Închirieri dube în toată România
             </SectionLabel>
@@ -73,7 +73,7 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted sm:mt-4 sm:text-[1.05rem] lg:text-[1.125rem]">
+            <p className="mt-2 text-[13px] leading-relaxed text-muted sm:mt-4 sm:max-w-md sm:text-[1.05rem] lg:text-[1.125rem]">
               Dube moderne, fiabile și gata de drum pentru mutări, transport
               marfă și proiecte profesionale. Rezervare rapidă, prețuri
               corecte și suport prompt.
