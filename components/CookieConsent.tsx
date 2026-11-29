@@ -131,31 +131,27 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-[60] flex justify-center px-3 sm:px-4 sm:pr-28"
       style={{
-        paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))",
-        paddingTop: "max(1rem, env(safe-area-inset-top, 0px))",
+        paddingBottom:
+          "max(0.75rem, env(safe-area-inset-bottom, 0px))",
       }}
       role="dialog"
-      aria-modal="true"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-desc"
     >
-      <div
-        className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
-        aria-hidden
-      />
-      <div className="relative w-full max-w-md max-h-[min(36rem,calc(100dvh-2rem))] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.28)]">
-        <div className="flex items-start gap-3 p-5 sm:gap-3.5 sm:p-6">
-          <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+      <div className="w-full max-h-[calc(100dvh-5rem)] max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.18)]">
+        <div className="flex items-start gap-2.5 px-4 pb-5 pt-4 sm:gap-3 sm:px-5 sm:pb-6 sm:pt-5">
+          <span className="mt-0.5 hidden size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand sm:inline-flex">
             <Cookie className="size-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-3">
               <h2
                 id="cookie-title"
-                className="text-[1.05rem] font-extrabold leading-tight text-ink"
+                className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-ink sm:text-[1.05rem]"
               >
+                <Cookie className="size-4 text-brand sm:hidden" aria-hidden />
                 Cookies
               </h2>
               {panel ? (
@@ -171,7 +167,7 @@ export default function CookieConsent() {
             </div>
             <p
               id="cookie-desc"
-              className="mt-1.5 text-[12px] font-medium leading-relaxed text-muted"
+              className="mt-1 text-[10px] font-medium leading-snug text-muted sm:mt-1.5 sm:text-[12px]"
             >
               Folosim cookies esențiale. Cu acordul tău și analitice / marketing.{" "}
               <a
@@ -184,7 +180,7 @@ export default function CookieConsent() {
             </p>
 
             {panel ? (
-              <div className="mt-4 space-y-3 rounded-xl bg-surface p-3.5">
+              <div className="mt-3 space-y-2.5 rounded-xl bg-surface p-3 sm:mt-4 sm:space-y-3">
                 <label className="flex items-start gap-3">
                   <input
                     type="checkbox"
@@ -236,18 +232,18 @@ export default function CookieConsent() {
               </div>
             ) : null}
 
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
               <button
                 type="button"
                 onClick={acceptAll}
-                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-[12px] font-extrabold text-white transition hover:bg-brand-dark"
+                className="inline-flex min-h-[36px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-brand-dark sm:text-[12px]"
               >
                 Acceptă
               </button>
               <button
                 type="button"
                 onClick={essentialOnly}
-                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[12px] font-extrabold text-ink transition hover:bg-surface"
+                className="inline-flex min-h-[36px] items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-[11px] font-extrabold text-ink transition hover:bg-surface sm:text-[12px]"
               >
                 Esențiale
               </button>
@@ -255,7 +251,7 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={savePreferences}
-                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-[12px] font-extrabold text-white transition hover:bg-slate-800"
+                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-[11px] font-extrabold text-white transition hover:bg-slate-800 sm:text-[12px]"
                 >
                   Salvează
                 </button>
@@ -264,7 +260,7 @@ export default function CookieConsent() {
                   type="button"
                   onClick={() => setPanel(true)}
                   aria-label="Personalizează cookies"
-                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[12px] font-extrabold text-ink transition hover:bg-surface"
+                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[11px] font-extrabold text-ink transition hover:bg-surface sm:text-[12px]"
                 >
                   <Settings2 className="size-4" aria-hidden />
                   Personalizează
