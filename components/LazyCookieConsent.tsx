@@ -2,6 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import {
+  hasCookieSettingsPending,
+  subscribeCookieSettingsOpen,
+} from "@/lib/cookie-settings";
 
 const CookieConsent = dynamic(() => import("@/components/CookieConsent"), {
   ssr: false,
@@ -12,23 +16,23 @@ export default function LazyCookieConsent() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const enable = () => setReady(true);
+    let cancelled = false;
+    const enable = () => {
+      if (!cancelled) setReady(true);
+    };
 
-    // If the visitor already chose (or asked to reopen settings), mount now.
     try {
       if (
         localStorage.getItem("chiriedube_cookie_consent") ||
-        sessionStorage.getItem("chiriedube_cookie_settings_pending") === "1"
+        hasCookieSettingsPending()
       ) {
         enable();
-        return;
       }
     } catch {
       /* ignore */
     }
 
-    const onOpen = () => enable();
-    window.addEventListener("chiriedube:open-cookie-settings", onOpen);
+    const unsub = subscribeCookieSettingsOpen(enable);
 
     const ric = window.requestIdleCallback?.bind(window);
     let idleId: number | undefined;
@@ -41,7 +45,8 @@ export default function LazyCookieConsent() {
     }
 
     return () => {
-      window.removeEventListener("chiriedube:open-cookie-settings", onOpen);
+      cancelled = true;
+      unsub();
       if (idleId !== undefined) window.cancelIdleCallback?.(idleId);
       if (timeoutId !== undefined) clearTimeout(timeoutId);
     };

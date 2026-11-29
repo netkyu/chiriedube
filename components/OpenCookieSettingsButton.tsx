@@ -1,6 +1,6 @@
 "use client";
 
-import { openCookieSettings } from "@/components/CookieConsent";
+import { openCookieSettings } from "@/lib/cookie-settings";
 
 type Props = {
   className?: string;
@@ -12,7 +12,15 @@ export default function OpenCookieSettingsButton({
   children = "Setări cookies",
 }: Props) {
   return (
-    <button type="button" onClick={() => openCookieSettings()} className={className}>
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCookieSettings();
+      }}
+      className={className}
+    >
       {children}
     </button>
   );
