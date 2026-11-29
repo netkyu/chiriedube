@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import LazyCookieConsent from "@/components/LazyCookieConsent";
 import ConsentModeDefaults from "@/components/ConsentModeDefaults";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import {
   ogImage,
   organizationLd,
@@ -91,12 +92,16 @@ export default function RootLayout({
       lang="ro"
       className={`${plusJakarta.variable} ${plusJakarta.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <head>
+        {/* Synchronous Consent Mode defaults — must not use next/script queue */}
         <ConsentModeDefaults />
+      </head>
+      <body className="min-h-full flex flex-col font-sans">
         {/* Content first so LCP image is early in HTML; schema after */}
         {children}
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
+        <GoogleAnalytics />
         <LazyCookieConsent />
       </body>
     </html>

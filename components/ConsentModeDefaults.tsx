@@ -1,19 +1,12 @@
-import Script from "next/script";
-
 /**
- * Google Consent Mode v2 defaults — must run before any Google tags.
- * Everything denied until the cookie banner updates consent.
+ * Native head script (not next/script queue) so Consent Mode defaults run
+ * immediately and tools like InfoTrust can detect them.
  */
 export default function ConsentModeDefaults() {
-  return (
-    <Script
-      id="google-consent-defaults"
-      strategy="beforeInteractive"
-      dangerouslySetInnerHTML={{
-        __html: `
+  const code = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
+window.gtag = window.gtag || gtag;
 gtag('consent', 'default', {
   analytics_storage: 'denied',
   ad_storage: 'denied',
@@ -22,7 +15,7 @@ gtag('consent', 'default', {
   functionality_storage: 'denied',
   personalization_storage: 'denied',
   security_storage: 'granted',
-  wait_for_update: 500
+  wait_for_update: 1500
 });
 gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
@@ -41,8 +34,12 @@ try {
     });
   }
 } catch (e) {}
-`,
-      }}
+`.trim();
+
+  return (
+    <script
+      id="google-consent-defaults"
+      dangerouslySetInnerHTML={{ __html: code }}
     />
   );
 }
