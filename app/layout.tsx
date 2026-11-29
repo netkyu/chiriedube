@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import LazyCookieConsent from "@/components/LazyCookieConsent";
+import ConsentModeDefaults from "@/components/ConsentModeDefaults";
 import {
   ogImage,
   organizationLd,
@@ -91,6 +92,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${plusJakarta.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <ConsentModeDefaults />
         {/* Content first so LCP image is early in HTML; schema after */}
         {children}
         <JsonLd data={organizationLd()} />

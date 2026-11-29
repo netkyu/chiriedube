@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Cookie, Settings2, X } from "lucide-react";
+import { updateGoogleConsent } from "@/lib/consent-mode";
 
 const STORAGE_KEY = "chiriedube_cookie_consent";
 
@@ -30,6 +31,10 @@ function writeConsent(value: Omit<CookieConsentValue, "essential" | "updatedAt">
     updatedAt: new Date().toISOString(),
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  updateGoogleConsent({
+    analytics: payload.analytics,
+    marketing: payload.marketing,
+  });
   window.dispatchEvent(new CustomEvent("chiriedube:cookie-consent", { detail: payload }));
   return payload;
 }
@@ -47,10 +52,16 @@ export default function CookieConsent() {
   useEffect(() => {
     const existing = readConsent();
     if (!existing) {
+      // Keep Consent Mode denied until the visitor chooses.
+      updateGoogleConsent({ analytics: false, marketing: false });
       setVisible(true);
     } else {
       setAnalytics(existing.analytics);
       setMarketing(existing.marketing);
+      updateGoogleConsent({
+        analytics: existing.analytics,
+        marketing: existing.marketing,
+      });
     }
 
     function onOpen() {
