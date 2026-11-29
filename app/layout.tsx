@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import LazyCookieConsent from "@/components/LazyCookieConsent";
 import ConsentModeDefaults from "@/components/ConsentModeDefaults";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import {
   ogImage,
   organizationLd,
@@ -101,6 +102,7 @@ export default function RootLayout({
         {children}
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
+        <GoogleTagManager />
         <GoogleAnalytics />
         <LazyCookieConsent />
       </body>

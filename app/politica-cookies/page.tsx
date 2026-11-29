@@ -105,10 +105,10 @@ export default function CookiesPage() {
         <p className="mt-3">
           Folosim stocare locală <strong>esențială</strong> pentru alegerea din
           banner (<code className="rounded bg-surface px-1.5 py-0.5 text-[11px] font-bold">chiriedube_cookie_consent</code>).
-          Site-ul folosește <strong>Google Consent Mode v2</strong>: analiticele
-          și marketingul rămân pe <em>denied</em> până accepți; la „Acceptă” /
-          preferințe se face update pe <em>granted</em> doar pentru categoriile
-          alese.
+          Site-ul folosește <strong>Google Consent Mode v2</strong> și{" "}
+          <strong>Google Tag Manager</strong>: analiticele și marketingul rămân
+          pe <em>denied</em> până accepți; la „Acceptă” / preferințe se face
+          update pe <em>granted</em> doar pentru categoriile alese.
         </p>
       </LegalSection>
 
