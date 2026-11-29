@@ -1,6 +1,8 @@
 import Script from "next/script";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+/** Public Measurement ID — overridable via NEXT_PUBLIC_GA_MEASUREMENT_ID. */
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-13QPSN0BCX";
 
 /**
  * Loads GA4 only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set.
