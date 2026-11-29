@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { company, contact, legalLinks, navLinks, siteConfig } from "@/lib/data";
 import { serviceAreaPath, serviceAreas } from "@/lib/service-areas";
-import { openCookieSettings } from "@/components/CookieConsent";
+import OpenCookieSettingsButton from "@/components/OpenCookieSettingsButton";
 import Reveal from "./Reveal";
 
 export default function Footer() {
@@ -99,13 +99,9 @@ export default function Footer() {
                   </li>
                 ))}
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => openCookieSettings()}
-                    className="py-0.5 text-left text-[11px] font-semibold text-slate-200 transition hover:text-white sm:text-[12px]"
-                  >
+                  <OpenCookieSettingsButton className="py-0.5 text-left text-[11px] font-semibold text-slate-200 transition hover:text-white sm:text-[12px]">
                     Setări cookies
-                  </button>
+                  </OpenCookieSettingsButton>
                 </li>
                 <li>
                   <a

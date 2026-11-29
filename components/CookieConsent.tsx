@@ -5,6 +5,7 @@ import { Cookie, Settings2, X } from "lucide-react";
 import { updateGoogleConsent } from "@/lib/consent-mode";
 
 const STORAGE_KEY = "chiriedube_cookie_consent";
+const OPEN_PENDING_KEY = "chiriedube_cookie_settings_pending";
 
 export type CookieConsentValue = {
   essential: true;
@@ -39,7 +40,27 @@ function writeConsent(value: Omit<CookieConsentValue, "essential" | "updatedAt">
   return payload;
 }
 
+function markOpenPending() {
+  try {
+    sessionStorage.setItem(OPEN_PENDING_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+
+function consumeOpenPending() {
+  try {
+    if (sessionStorage.getItem(OPEN_PENDING_KEY) !== "1") return false;
+    sessionStorage.removeItem(OPEN_PENDING_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Reopen preferences — safe even if the banner chunk is not mounted yet. */
 export function openCookieSettings() {
+  markOpenPending();
   window.dispatchEvent(new Event("chiriedube:open-cookie-settings"));
 }
 
@@ -64,7 +85,7 @@ export default function CookieConsent() {
       });
     }
 
-    function onOpen() {
+    function openPanel() {
       const current = readConsent();
       if (current) {
         setAnalytics(current.analytics);
@@ -72,6 +93,15 @@ export default function CookieConsent() {
       }
       setPanel(true);
       setVisible(true);
+    }
+
+    function onOpen() {
+      consumeOpenPending();
+      openPanel();
+    }
+
+    if (consumeOpenPending()) {
+      openPanel();
     }
 
     window.addEventListener("chiriedube:open-cookie-settings", onOpen);
@@ -229,10 +259,10 @@ export default function CookieConsent() {
                   type="button"
                   onClick={() => setPanel(true)}
                   aria-label="Personalizează cookies"
-                  className="inline-flex size-[31px] items-center justify-center rounded-xl border border-slate-200 bg-white text-ink transition hover:bg-surface sm:h-auto sm:w-auto sm:gap-1.5 sm:px-4 sm:py-2.5 sm:text-[12px] sm:font-extrabold"
+                  className="col-span-3 inline-flex min-h-[31px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-extrabold text-ink transition hover:bg-surface sm:col-span-1 sm:min-h-0 sm:px-4 sm:py-2.5 sm:text-[12px]"
                 >
                   <Settings2 className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">Personalizează</span>
+                  Personalizează
                 </button>
               )}
             </div>

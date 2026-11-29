@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalShell, { LegalSection } from "@/components/LegalShell";
+import OpenCookieSettingsButton from "@/components/OpenCookieSettingsButton";
 import { company, contact, siteConfig } from "@/lib/data";
 
 const title = "Politica de cookies";
@@ -113,11 +114,17 @@ export default function CookiesPage() {
       </LegalSection>
 
       <LegalSection id="gestionare" title="3. Cum îți gestionezi opțiunile">
+        <p className="mb-3">
+          <OpenCookieSettingsButton className="inline-flex min-h-10 items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-brand-dark">
+            Deschide setările de cookies
+          </OpenCookieSettingsButton>
+        </p>
         <ul>
           <li>
-            Folosește bannerul de cookies de pe site: <strong>Acceptă toate</strong>,{" "}
-            <strong>Doar esențiale</strong> sau redeschide preferințele din
-            linkul „Setări cookies” din footer.
+            Folosește bannerul de cookies de pe site: <strong>Acceptă</strong>,{" "}
+            <strong>Esențiale</strong> sau <strong>Personalizează</strong>. Poți
+            redeschide preferințele oricând din butonul de mai sus sau din
+            „Setări cookies” din footer.
           </li>
           <li>
             Poți șterge cookies din setările browserului (Chrome, Safari,
