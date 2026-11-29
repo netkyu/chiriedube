@@ -106,15 +106,16 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[60] px-0 sm:px-4 sm:pr-28"
+      className="fixed inset-x-0 bottom-0 z-[60] px-3 sm:px-4 sm:pr-28"
       style={{
-        paddingBottom: "max(0px, env(safe-area-inset-bottom, 0px))",
+        paddingBottom:
+          "max(12px, calc(12px + env(safe-area-inset-bottom, 0px)))",
       }}
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-desc"
     >
-      <div className="mx-auto max-h-[calc(100dvh-5rem)] max-w-3xl overflow-y-auto rounded-t-2xl border border-b-0 border-slate-200 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] sm:rounded-2xl sm:border-b">
+      <div className="mx-auto max-h-[calc(100dvh-5rem)] max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.18)]">
         <div className="px-4 pb-5 pt-4 sm:px-5 sm:pb-6 sm:pt-5">
           <div className="flex items-start gap-2.5 sm:gap-3">
             <span className="mt-0.5 hidden size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand sm:inline-flex">
